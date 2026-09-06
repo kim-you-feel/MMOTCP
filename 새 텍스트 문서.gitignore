@@ -1,0 +1,19 @@
+# Visual Studio 임시/설정 폴더
+.vs/
+Debug/
+Release/
+x64/
+x86/
+ipch/
+
+# 컴파일 부산물 및 실행 파일
+*.obj
+*.exe
+*.pdb
+*.idb
+*.ilk
+*.pch
+*.tlog
+*.log
+*.VC.db
+*.VC.opendb

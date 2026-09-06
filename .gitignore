@@ -1,0 +1,16 @@
+.vs/
+Debug/
+Release/
+x64/
+x86/
+ipch/
+*.obj
+*.exe
+*.pdb
+*.idb
+*.ilk
+*.pch
+*.tlog
+*.log
+*.VC.db
+*.VC.opendb
