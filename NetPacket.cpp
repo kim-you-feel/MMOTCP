@@ -184,7 +184,3 @@ void SyncCheck(st_CHARACTER* tmp_char, short* X, short* Y)
 	tmp_char->shY = *Y;
 
 }
-
-void SectorUpdate()
-{
-}

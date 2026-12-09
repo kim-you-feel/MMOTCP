@@ -48,7 +48,6 @@ MemoryPool<T>::MemoryPool(int cnt, bool bPlacementnew) : m_iUseCount(0), m_iCapa
 		Base->guard_front = guard_num;
 		Base->guard_back = guard_num;
 
-
 		Node* next = Base;
 		for (int i = 0; i < cnt - 1; i++)
 		{
@@ -56,8 +55,9 @@ MemoryPool<T>::MemoryPool(int cnt, bool bPlacementnew) : m_iUseCount(0), m_iCapa
 			next = next->Next;
 			next->guard_back = guard_num;
 			next->guard_front = guard_num;
-
 		}
+
+		next->Next = nullptr;
 
 		header = Base;
 	}
@@ -77,6 +77,8 @@ MemoryPool<T>::MemoryPool(int cnt, bool bPlacementnew) : m_iUseCount(0), m_iCapa
 			next->guard_back = guard_num;
 			next->guard_front = guard_num;
 		}
+
+		next->Next = nullptr;
 
 		header = Base;
 	}
@@ -132,21 +134,36 @@ MemoryPool<T>::~MemoryPool()
 template<class T>
 T* MemoryPool<T>::Alloc()
 {
-	T* temp_data = &(header->data);
 	if (MAX_MEMORY == m_iCapacity)
 	{
 		std::cout << "MAX MEMORY" << std::endl;
-		//에외처리
+		//예외처리
 	}
 
-	if (m_iCapacity == m_iUseCount)
+	if (header == nullptr)	// memory Pool이 다 찼을 경우.
 	{
-		Node* base = new Node;
+		Node* base;
+		if (bPlacementnew == true) 
+		{
+			base = (Node*)malloc(sizeof(Node));
+			new(&base->data) T;
+			base->guard_front = guard_num;
+			base->guard_back = guard_num;
+			base->Next = nullptr;
+		}
+		else
+		{
+			base = new Node;
+			base->guard_front = guard_num;
+			base->guard_back = guard_num;
+			base->Next = nullptr;
+		}
 		m_iCapacity += 1;
 		m_iUseCount += 1;
 		return &(base->data);
 	}
 
+	T* temp_data = &(header->data);
 
 	if (bPlacementnew == true)
 	{
@@ -181,6 +198,7 @@ bool MemoryPool<T>::Free(T* Object)
 	header = tempObject;
 
 	m_iUseCount -= 1;
+
 	return true;
 
 }

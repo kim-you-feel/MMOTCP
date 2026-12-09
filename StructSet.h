@@ -13,7 +13,7 @@
 #pragma comment(lib, "ws2_32.lib")
 #pragma comment(lib, "winmm.lib")
 
-#define MAX_SET 158
+#define MAX_SET 235
 #define SECTOR_SIZE 150
 #define dfSECTOR_MAX_Y ((dfRANGE_MOVE_BOTTOM + SECTOR_SIZE - 1) / SECTOR_SIZE)
 #define dfSECTOR_MAX_X ((dfRANGE_MOVE_RIGHT + SECTOR_SIZE - 1) / SECTOR_SIZE)

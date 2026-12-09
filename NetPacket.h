@@ -12,4 +12,3 @@ bool netPacket_Attack3(st_SESSION* session, CPacket* recv_packet);
 bool netPacket_Echo(st_SESSION* session, CPacket* recv_packet);
 
 void SyncCheck(st_CHARACTER* tmp_char, short* X, short* Y);
-void SectorUpdate();
